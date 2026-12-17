@@ -28,8 +28,12 @@ document.querySelectorAll('.add-btn').forEach(button=>button.addEventListener('c
 
 document.querySelectorAll('.wish').forEach(button=>button.addEventListener('click',()=>{button.classList.toggle('active');button.textContent=button.classList.contains('active')?'♥':'♡'}));
 
-document.querySelector('#newsletterForm').addEventListener('submit',event=>{event.preventDefault();toast.textContent='تم الاشتراك بنجاح';toast.classList.add('show');event.target.reset();setTimeout(()=>{toast.classList.remove('show');toast.textContent='تمت الإضافة إلى السلة'},1800)});
+const newsletterForm=document.querySelector('#newsletterForm');
+if(newsletterForm){newsletterForm.addEventListener('submit',event=>{event.preventDefault();toast.textContent='تم الاشتراك بنجاح';toast.classList.add('show');event.target.reset();setTimeout(()=>{toast.classList.remove('show');toast.textContent='تمت الإضافة إلى السلة'},1800)})}
 
-document.querySelector('#nextProduct').addEventListener('click',()=>document.querySelector('#productGrid').scrollBy({left:-260,behavior:'smooth'}));
-document.querySelector('#prevProduct').addEventListener('click',()=>document.querySelector('#productGrid').scrollBy({left:260,behavior:'smooth'}));
-document.querySelector('.search-btn').addEventListener('click',()=>document.querySelector('#shop').scrollIntoView({behavior:'smooth'}));
+const nextProduct=document.querySelector('#nextProduct');
+const prevProduct=document.querySelector('#prevProduct');
+const productGrid=document.querySelector('#productGrid');
+if(nextProduct&&productGrid){nextProduct.addEventListener('click',()=>productGrid.scrollBy({left:-260,behavior:'smooth'}))}
+if(prevProduct&&productGrid){prevProduct.addEventListener('click',()=>productGrid.scrollBy({left:260,behavior:'smooth'}))}
+document.querySelector('.search-btn').addEventListener('click',()=>{const shop=document.querySelector('#shop');if(shop)shop.scrollIntoView({behavior:'smooth'});else window.location.href='shop.html'});
