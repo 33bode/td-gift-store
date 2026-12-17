@@ -92,6 +92,6 @@ document.querySelectorAll('a[href]').forEach(link=>{
     event.preventDefault();
     if(reduceMotion){window.location.href=url.href;return}
     document.body.classList.add('page-leaving');
-    window.setTimeout(()=>{window.location.href=url.href},180);
+    window.setTimeout(()=>{window.location.href=url.href},120);
   });
 });
