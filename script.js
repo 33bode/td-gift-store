@@ -81,3 +81,17 @@ if(searchButton){
     else window.location.href='shop.html';
   });
 }
+
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
+    const url=new URL(link.href,window.location.href);
+    if(url.origin!==window.location.origin||url.hash||url.pathname===window.location.pathname)return;
+    if(!/\.(html?$)|\/$/.test(url.pathname)&&!url.pathname.endsWith('index.html'))return;
+    event.preventDefault();
+    if(reduceMotion){window.location.href=url.href;return}
+    document.body.classList.add('page-leaving');
+    window.setTimeout(()=>{window.location.href=url.href},220);
+  });
+});
