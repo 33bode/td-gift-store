@@ -1,3 +1,5 @@
+document.querySelectorAll('.hero-badge').forEach(badge=>badge.remove());
+
 const cartDrawer=document.querySelector('#cartDrawer');
 const overlay=document.querySelector('#overlay');
 const cartItems=document.querySelector('#cartItems');
