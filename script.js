@@ -84,6 +84,50 @@ if(searchButton){
   });
 }
 
+const logoPreviewTrigger=document.querySelector('.header .brand');
+const logoSource=document.querySelector('.header .exact-logo');
+if(logoPreviewTrigger&&logoSource){
+  const logoPreview=document.createElement('dialog');
+  logoPreview.className='logo-preview';
+  logoPreview.setAttribute('aria-label','معاينة شعار TD');
+
+  const closeLogoPreview=document.createElement('button');
+  closeLogoPreview.className='logo-preview-close';
+  closeLogoPreview.type='button';
+  closeLogoPreview.setAttribute('aria-label','إغلاق معاينة الشعار');
+  closeLogoPreview.textContent='×';
+
+  const previewImage=new Image();
+  previewImage.src=logoSource.src;
+  previewImage.alt='شعار TD';
+  logoPreview.append(closeLogoPreview,previewImage);
+  document.body.append(logoPreview);
+
+  logoPreviewTrigger.setAttribute('role','button');
+  logoPreviewTrigger.setAttribute('aria-label','عرض شعار TD');
+  logoPreviewTrigger.addEventListener('keydown',event=>{
+    if(event.key===' '){
+      event.preventDefault();
+      logoPreviewTrigger.click();
+    }
+  });
+  logoPreviewTrigger.addEventListener('click',event=>{
+    event.preventDefault();
+    if(typeof logoPreview.showModal==='function')logoPreview.showModal();
+    else window.open(previewImage.src,'_blank','noopener');
+  });
+  closeLogoPreview.addEventListener('click',()=>logoPreview.close());
+  logoPreview.addEventListener('click',event=>{
+    if(event.target===logoPreview)logoPreview.close();
+  });
+  logoPreview.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+      event.preventDefault();
+      logoPreview.close();
+    }
+  });
+}
+
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('a[href]').forEach(link=>{
   link.addEventListener('click',event=>{
