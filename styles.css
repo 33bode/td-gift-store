@@ -180,3 +180,10 @@ html{overflow-x:hidden}
   line-height:1;
   cursor:pointer;
 }
+
+.whatsapp-order{color:#25d366}
+.whatsapp-order svg{stroke:currentColor}
+.add-btn.order-whatsapp{white-space:nowrap}
+@media (max-width:380px){
+  .add-btn.order-whatsapp{font-size:9px}
+}
