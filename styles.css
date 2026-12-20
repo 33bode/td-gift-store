@@ -120,12 +120,12 @@ html{overflow-x:hidden}
 }
 
 .exact-logo,.brand-mark{
-  border:0;
-  border-radius:0;
-  background-color:transparent;
-  box-shadow:none;
+  border:2px solid var(--cream);
+  border-radius:50%;
+  background-color:var(--wine-dark);
+  box-shadow:0 0 0 1px rgba(118,26,28,.28);
 }
-.exact-logo{object-fit:contain}
+.exact-logo{object-fit:cover}
 .brand-mark{
   background-image:url('assets/TD%20Logo%402x.png');
   background-position:center;
@@ -133,17 +133,17 @@ html{overflow-x:hidden}
 }
 
 .header .exact-logo{width:76px;height:76px;max-width:76px;max-height:76px}
-.header .brand-text i{font-size:14px;margin-top:8px}
+.header .brand-text i{font-size:18px;margin-top:9px}
 .header .brand:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 
 @media (min-width:601px) and (max-width:1024px){
   .header .exact-logo{width:64px;height:64px;max-width:64px;max-height:64px}
-  .header .brand-text i{font-size:12px;margin-top:7px}
+  .header .brand-text i{font-size:16px;margin-top:8px}
 }
 
 @media (max-width:600px){
   .header .exact-logo{width:50px;height:50px;max-width:50px;max-height:50px}
-  .header .brand-text i{font-size:10px;margin-top:6px}
+  .header .brand-text i{font-size:14px;margin-top:7px}
 }
 
 .logo-preview{
